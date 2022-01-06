@@ -41,7 +41,17 @@ https://github.com/mrmap-community/Mapbender2.8/blob/master/http/php/mod_showOpe
 > * **type**: boolean
 > * **default**: false
 > * **example**: https://www.geoportal.rlp.de/mapbender/php/mod_showOpenDataOrganizations.php?showOnlyUnlinkedOrganizations=true
-> * **description**: Filter the organizations to those that have no corresponding ckan orga. This otrganisations have to be created before the metadata can be synchronized.
+> * **description**: Filter the organizations to those that have no corresponding ckan orga. This organizations have to be created before the metadata can be synchronized.
 ## CKAN sync tools
+### Synchronize organizations & resources
+Used to sync organizations and resources from mapbender to connected ckan instance. Is also be used when using the webinterface (Admin Metadata). The synchronisation maybe started by the owner of the metadata or by mapbenders root user. Syncing organizations is only possible if logged in as root. Normally only the synchronization of organizations is invoked by simple http requests. Therefor only one parameter is described bellow. 
+#### Path
+https://github.com/mrmap-community/Mapbender2.8/blob/master/http/php/mod_syncCkan_server.php
+#### parameters
+* **name**: **operation**
+> * **type**: codelist - ["syncCkanOrganizations","..."]
+> * **default**: false
+> * **example**: https://www.geoportal.rlp.de/mapbender/php/mod_syncCkan_server.php?operation=syncCkanOrganizations
+> * **description**: 
 ## More
 
