@@ -1,4 +1,10 @@
 # HTTP based access to mapbenders resources and services
+## Mapbender client API
+https://documents.geoportal.rlp.de/mediawiki/index.php/GET-Parameter
+## Mobilemap API
+https://documents.geoportal.rlp.de/mediawiki/index.php/Mobilemap2
+## OL2 client API
+https://documents.geoportal.rlp.de//mediawiki/index.php/Mod_wmc2ol.php
 ## SearchInterface
 https://documents.geoportal.rlp.de//mediawiki/index.php/SearchInterface
 ## Information about organizations
