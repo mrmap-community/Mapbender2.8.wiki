@@ -5,7 +5,7 @@ https://documents.geoportal.rlp.de//mediawiki/index.php/SearchInterface
 ### List of all organizations
 Used to generate Organization view. It also shows how many resources are published.
 #### Path
-/php/mod_showOrganizationList.php
+https://github.com/mrmap-community/Mapbender2.8/blob/master/http/php/mod_showOrganizationList.php
 #### parameters
 * **name**: **orderBy**
 > * **type**: codelist - ["rank","id","title"]
@@ -14,7 +14,7 @@ Used to generate Organization view. It also shows how many resources are publish
 > * **description**: Used to generate Organization view. It also shows how many resources are published.
 ### Single organization
 #### Path
-/php/mod_showOrganizationInfo.php
+https://github.com/mrmap-community/Mapbender2.8/blob/master/http/php/mod_showOrganizationInfo.php
 #### parameters
 * **name**: **id**
 > * **type**: integer
@@ -30,7 +30,7 @@ Used to generate Organization view. It also shows how many resources are publish
 > * **example**: https://www.geoportal.rlp.de/mapbender/php/mod_showOrganizationInfo.php?id=61&outputFormat=ckan
 ### List of all organizations which publish resources with opendata compatible licenses
 #### Path
-/php/mod_showOpenDataOrganizations.php
+https://github.com/mrmap-community/Mapbender2.8/blob/master/http/php/mod_showOpenDataOrganizations.php
 #### parameters
 * **name**: **showOnlyDatasetMetadata**
 > * **type**: boolean
