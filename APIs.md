@@ -44,7 +44,7 @@ https://github.com/mrmap-community/Mapbender2.8/blob/master/http/php/mod_showOpe
 > * **description**: Filter the organizations to those that have no corresponding ckan orga. This organizations have to be created before the metadata can be synchronized.
 ## CKAN sync tools
 ### Synchronize organizations & resources
-Used to sync organizations and resources from mapbender to connected ckan instance. Is also be used when using the webinterface (Admin Metadata). The synchronisation maybe started by the owner of the metadata or by mapbenders root user. Syncing organizations is only possible if logged in as root. Normally only the synchronization of organizations is invoked by simple http requests. Therefor only one parameter is described bellow. 
+Used to sync organizations and resources from mapbender to connected ckan-instance. Is also invoked from webinterface (Admin Metadata). The synchronization maybe started by the owner of the metadata or by mapbenders root user. Syncing organizations is only possible logged in as root. Normally only the synchronization of organizations is invoked by simple http-requests. Therefor only this parameter is described bellow. If the organization does not exists in the ckan-instance, it will be created. Also an editor account will be created. The metadata, which will be exchanged later, will be owned by this editor account ("spatial data editor"). 
 #### Path
 https://github.com/mrmap-community/Mapbender2.8/blob/master/http/php/mod_syncCkan_server.php
 #### parameters
