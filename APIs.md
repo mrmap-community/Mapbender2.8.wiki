@@ -2,7 +2,7 @@
 ## SearchInterface
 https://documents.geoportal.rlp.de//mediawiki/index.php/SearchInterface
 ## Information about organizations
-### List
+### List of all organizations
 Used to generate Organization view. It also shows how many resources are published.
 #### Path
 /php/mod_showOrganizationList.php
@@ -28,6 +28,20 @@ Used to generate Organization view. It also shows how many resources are publish
 > * **type**: codelist - ["iso19139","ckan"]
 > * **default**: "iso19139"
 > * **example**: https://www.geoportal.rlp.de/mapbender/php/mod_showOrganizationInfo.php?id=61&outputFormat=ckan
+### List of all organizations which publish resources with opendata compatible licenses
+#### Path
+/php/mod_showOpenDataOrganizations.php
+#### parameters
+* **name**: **showOnlyDatasetMetadata**
+> * **type**: boolean
+> * **default**: true
+> * **example**: https://www.geoportal.rlp.de/mapbender/php/mod_showOpenDataOrganizations.php?showOnlyDatasetMetadata=true
+> * **description**: Filter the resources to those that have real dataset metadata. Otherwise dataset metadata will also be synthesized from layer metadata.
+* **name**: **showOnlyUnlinkedOrganizations**
+> * **type**: boolean
+> * **default**: false
+> * **example**: https://www.geoportal.rlp.de/mapbender/php/mod_showOpenDataOrganizations.php?showOnlyUnlinkedOrganizations=true
+> * **description**: Filter the organizations to those that have no corresponding ckan orga. This otrganisations have to be created before the metadata can be synchronized.
 ## CKAN sync tools
 ## More
 
