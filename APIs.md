@@ -59,5 +59,13 @@ https://github.com/mrmap-community/Mapbender2.8/blob/master/http/php/mod_syncCka
 > * **default**: false
 > * **example**: https://www.geoportal.rlp.de/mapbender/php/mod_syncCkan_server.php?operation=syncCkanOrganizations
 > * **description**: 
+#### Path
+https://github.com/mrmap-community/Mapbender2.8/blob/master/http/php/syncCkanRoot.php
+#### parameters
+* **name**: **syncDepartment**
+> * **type**: integer
+> * **default**: false
+> * **example**: https://www.geoportal.rlp.de/mapbender/php/syncCkanRoot.php?syncDepartment=1458
+> * **description**: Webservice to start a synchronisation between mapbender metadata and coupled ckan metadata for one organization. The webservice must be invoked by the root user (login before to get session)
 ## More
 
