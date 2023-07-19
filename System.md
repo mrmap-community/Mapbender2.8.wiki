@@ -16,3 +16,43 @@ define("RAMDISK", "../tmp/ramdisk");
 #/etc/fstab
 #tmpfs    /mnt/ramdisk    tmpfs    defaults,size=512M      0       0
 ```    
+
+# Python scripts
+
+```sh
+# as root
+#things for using python scripts under www-data - apache user
+
+sudo mkdir /var/www/.local
+sudo mkdir /var/www/.cache
+sudo chown www-data.www-data /var/www/.local
+sudo chown www-data.www-data /var/www/.cache
+sudo -H -u www-data pip3 install python-slugify
+sudo -H -u www-data pip3 install shapely
+sudo -H -u www-data pip3 install owslib==0.25.0
+```  
+
+```php
+#mapbender.conf 
+
+# --------------------------------------------
+# Absolute path for downloading and processing gpkg files via python lib
+# --------------------------------------------
+define("GPKG_ABSOLUTE_DOWNLOAD_PATH", "/home/armin/GDI-RP/devel/Geoportal/Mapbender2.8/http/tmp/");
+
+# --------------------------------------------
+# Absolute uri for accessing processed gpkg files
+# --------------------------------------------
+define("GPKG_ABSOLUTE_DOWNLOAD_URI", "https://www.geoportal.rlp.de/inspiredownloads/");
+
+# --------------------------------------------
+# Max area for download of gpkg in squarekilometer
+# --------------------------------------------
+define("GPKG_AREA_LIMIT", "100");
+```  
+
+```sh
+# configure proxy in extensions/inspire-gpkg-cache/cli_invoke.py
+#os.environ["HTTP_PROXY"] = "http://{proxyhost}:{proxyport}"
+#os.environ["HTTPS_PROXY"] = "http://{proxyhost}:{proxyport}"
+``` 
