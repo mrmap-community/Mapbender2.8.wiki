@@ -29,9 +29,11 @@ sudo mkdir /var/www/.local
 sudo mkdir /var/www/.cache
 sudo chown www-data.www-data /var/www/.local
 sudo chown www-data.www-data /var/www/.cache
-sudo -H -u www-data pip3 install python-slugify
-sudo -H -u www-data pip3 install shapely
-sudo -H -u www-data pip3 install owslib==0.25.0
+sudo -H -u www-data pip3 install --proxy http://{proxyhost}:{proxyport} python-slugify
+sudo -H -u www-data pip3 install --proxy http://{proxyhost}:{proxyport} shapely
+sudo -H -u www-data pip3 install --proxy http://{proxyhost}:{proxyport} requests
+sudo -H -u www-data pip3 install --proxy http://{proxyhost}:{proxyport} owslib==0.25.0
+
 ```  
 
 mapbender.conf
@@ -61,6 +63,10 @@ Python invoke script
 # configure proxy in extensions/inspire-gpkg-cache/cli_invoke.py
 #os.environ["HTTP_PROXY"] = "http://{proxyhost}:{proxyport}"
 #os.environ["HTTPS_PROXY"] = "http://{proxyhost}:{proxyport}"
+
+# example / test
+sudo -H -u www-data python cli_invoke.py '{"area_of_interest":{"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[7.27777894715114,50.4178656944585],[7.30656635759122,50.4277321965851],[7.3279761736337,50.4194974924674],[7.33189163928394,50.408221114172],[7.32264355862721,50.3990939695761],[7.30016592681787,50.4020055238014],[7.28626892485032,50.4049495485476],[7.27777894715114,50.4178656944585]]]},"properties":{"title":"Area of interest","area":"8103101.8952","boundary-length":"10821.7505"}},"dataset_configuration":{"datasets":[{"resourceidentifier":"https:\/\/registry.gdi-de.org\/id\/de.rp.vermkv\/2b009ae4-aa3e-ff21-870b-49846d9561b2","type":"raster"},{"resourceidentifier":"https:\/\/registry.gdi-de.org\/id\/de.rp.vermkv\/79d8b001-972f-dc45-33ea-7d50113d4377","type":"vector"}]}}' 'checkOptions'
+
 ``` 
 
 GUI element
