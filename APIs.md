@@ -25,9 +25,7 @@ Example: https://www.geoportal.rlp.de/mapbender/php/mod_updateOwsRoot.php?servic
 ### Result
 The result is given back as a simple json object with further information about the update process:
 ```json
-function test() {
-  console.log("notice the blank line before this function?");
-}
+{"success":true,"result":{"service_title":"INSPIRE-WFS SL Verwaltungseinheiten ALKIS","service_id":"15","overwrite":true,"number_of_resources":3,"service_type":"WFS","duration_time":6.481965065002441,"scheduler_conf":{"schedulerPublish":null,"schedulerSearchable":null,"schedulerOverwrite":null,"schedulerOverwriteCategories":null}},"message":"Service with id 15 updated!"}
 ```
 ## Information about organizations
 ### List of all organizations
