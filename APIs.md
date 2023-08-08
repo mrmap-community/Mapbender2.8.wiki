@@ -7,6 +7,28 @@ https://documents.geoportal.rlp.de/mediawiki/index.php/Mobilemap2
 https://documents.geoportal.rlp.de//mediawiki/index.php/Mod_wmc2ol.php
 ## SearchInterface
 https://documents.geoportal.rlp.de//mediawiki/index.php/SearchInterface
+## Update WMS and WFS as root or from php-cli
+### Path
+https://github.com/mrmap-community/Mapbender2.8/blob/master/http/php/mod_updateOwsRoot.php
+#### parameters
+* **name**: **serviceType**
+> * **type**: codelist - ["wms","wfs"]
+> * **example**: https://www.geoportal.rlp.de/mapbender/php/mod_updateOwsRoot.php?serviceId=15&serviceType=wfs
+> * **description**: Type of the OWS to update
+* **name**: **serviceId**
+> * **type**: integer - "15"
+> * **example**: https://www.geoportal.rlp.de/mapbender/php/mod_updateOwsRoot.php?serviceId=15&serviceType=wfs
+> * **description**: Internal database id of the service which should be updated
+### Further description
+The webservice is used to update many services via batch like this is done by the update scheduler, which normally run as a simple cronjob. It can only be invoked from the server itself, or by the authenticated root user of the instance. If the update is invoked, the configuration of an existing scheduler is used. The scheduler defines how the service should be updated. The configuration of the scheduler may be overwritten, if this is wished! Simply add scheduler_conf Parameters with the values "true" or "false".
+Example: https://www.geoportal.rlp.de/mapbender/php/mod_updateOwsRoot.php?serviceId=15&serviceType=wfs&schedulerOverwrite=true
+### Result
+The result is given back as a simple json object with further information about the update process:
+```json
+function test() {
+  console.log("notice the blank line before this function?");
+}
+```
 ## Information about organizations
 ### List of all organizations
 Used to generate Organization view. It also shows how many resources are published.
