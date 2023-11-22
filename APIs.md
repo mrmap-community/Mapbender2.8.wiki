@@ -1,6 +1,19 @@
 # HTTP based access to mapbenders resources and services
 ## Mapbender client API
 https://documents.geoportal.rlp.de/mediawiki/index.php/GET-Parameter
+### Initialization of Mapbender GUI
+```mermaid
+flowchart TD
+    A["javascripts/initWmcObj.php"] -->|"get GUI & WMC from session"| C{"if \n elementVar \n loadFromSession \n == 1"}
+    C --> D["Load from session WMC \n wmc->createFromXml"]
+    C --> E["Load from application \n wmc->createFromApplication"]
+    D --> F["Mapbender WMC Object"]
+    E --> F
+    F --> G["Evaluate GET Parameter: \n WMC \n LAYER \n ZOOM \n GEOJSON \n ..."]
+    G --> H["Merge WMS / Layer / WMC"]
+    H --> I["Handle Constraints: \n Permissions \n Conditions \n Availability"]
+    I --> J["Export javascript Object \n wmc->wmsToJavaScript()"]
+```
 ## Mobilemap API
 https://documents.geoportal.rlp.de/mediawiki/index.php/Mobilemap2
 ## OL2 client API
