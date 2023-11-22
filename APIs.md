@@ -1,6 +1,12 @@
 # HTTP based access to mapbenders resources and services
 ## Mapbender client API
 https://documents.geoportal.rlp.de/mediawiki/index.php/GET-Parameter
+## Additional Parameters
+* **name**: **NONEDEFAULTWMC**
+> * **description**: Mapbender supports the management of application metadata as a combination GUI/WMC. If such an application should load another WMC instead of the default one, this parameter should be used.
+> * **type**: integer
+> * **default**: 
+> * **example**: https://www.geoportal.rlp.de/mapbender/frames/index.php?gui_id=StaLA-Geo&WMC=32754&NONEDEFAULTWMC=33196
 ### Initialization of Mapbender GUI
 ```mermaid
 flowchart TD
