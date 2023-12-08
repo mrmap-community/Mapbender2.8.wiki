@@ -88,7 +88,7 @@ INSERT INTO gui_element_vars(fkey_gui_id, fkey_e_id, var_name, var_value, contex
 ```
 
 ## GUI element Modern-Gui
-**required: https://github.com/mrmap-community/Mapbender2.8/commit/0d22d610bfbaa4723558e9fd29e52557c8c149e7**
+**required: https://github.com/mrmap-community/Mapbender2.8/commit/0d22d610bfbaa4723558e9fd29e52557c8c149e7#diff-5b4cc7644f31a2a66a5bc0d5e945c4e42e041f63b6136787bcab3f6ca6e86474**
 ```sql
 INSERT INTO gui_element(fkey_gui_id, e_id, e_pos, e_public, e_comment, e_title, e_element, e_src, e_attributes, e_left, e_top, e_width, e_height, e_z_index, e_more_styles, e_content, e_closetag, e_js_file, e_mb_mod, e_target, e_requires, e_url) VALUES('Geoportal-Hessen-2019','sdi_download_widget',2,1,'geopackage export function including activate button','Geopackage Export','a','','',NULL ,NULL ,NULL ,NULL ,NULL ,'','<svg version="1.1" id="geopackage_mod" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
 	 width="24px" height="24px" viewBox="0 0 50 50" overflow="visible" xml:space="preserve">
