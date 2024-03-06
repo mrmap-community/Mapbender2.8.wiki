@@ -130,3 +130,20 @@ INSERT INTO gui_element_vars(fkey_gui_id, fkey_e_id, var_name, var_value, contex
 INSERT INTO gui_element_vars(fkey_gui_id, fkey_e_id, var_name, var_value, context, var_type) VALUES('Geoportal-Hessen-2019', 'sdi_download_widget', 'polygonStrokeWidthDefault', '1', '' ,'var');
 INSERT INTO gui_element_vars(fkey_gui_id, fkey_e_id, var_name, var_value, context, var_type) VALUES('Geoportal-Hessen-2019', 'sdi_download_widget', 'polygonStrokeWidthSnapped', '5', '' ,'var');
 ```
+
+# SQL Fixes
+
+## 2024-03-06 scheduler destroys fkey_mb_user_id coupling
+
+```sql
+update mb_metadata set fkey_mb_user_id = foo3.wms_owner 
+  from (select foo2.*, wms_owner 
+  from (select foo.*, fkey_wms_id  
+  from (select fkey_metadata_id, fkey_layer_id ,fkey_mb_user_id  
+  from ows_relation_metadata 
+  inner join mb_metadata on fkey_metadata_id = metadata_id 
+  where fkey_mb_user_id = 2 and fkey_layer_id is not null) as foo 
+  inner join layer on fkey_layer_id = layer_id) as foo2 
+  inner join wms on fkey_wms_id = wms_id) as foo3 
+  WHERE mb_metadata.metadata_id = foo3.fkey_metadata_id;
+```
