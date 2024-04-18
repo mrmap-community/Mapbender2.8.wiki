@@ -27,8 +27,10 @@ Example
     ]
 }
 
+```  
+
 The adoption is **work in progress**
 
 Actually a synthetical INSPIRE ATOM-Feed service ([https://github.com/INSPIRE-MIF/technical-guidelines/blob/main/services/download-atom-wfs/DownloadServices.adoc](https://github.com/INSPIRE-MIF/technical-guidelines/blob/main/services/download-atom-wfs/DownloadServices.adoc)) can be generated from a remote list. The list have to provide the link elements of the dataset feed. All other things are generated out of the box from the existing dataset metadata.
 
-```  
+  
