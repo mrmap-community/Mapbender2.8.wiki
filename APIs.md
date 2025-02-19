@@ -116,5 +116,9 @@ https://github.com/mrmap-community/Mapbender2.8/blob/master/http/php/syncCkanRoo
 > * **default**: false
 > * **example**: https://www.geoportal.rlp.de/mapbender/php/syncCkanRoot.php?syncDepartment=1458
 > * **description**: Webservice to start a synchronisation between mapbender metadata and coupled ckan metadata for one organization. The webservice must be invoked by the root user (login before to get session)
-## More
+## Export DCAT
+### DCAT 3.0 for orga
+https://www.geoportal.rlp.de/mapbender/php/mod_exportMapbenderMetadata2Ckan.php?cache=false&id=31&outputFormat=rdfxml&restrictToOpenData=false
+### GeoDCAT via Metadata export (xslt from INSPIRE)
+https://www.geoportal.rlp.de/mapbender/php/mod_exportIso19139.php?outputFormat=rdf&languageCode=en&url=https%3A%2F%2Fwww.geoportal.rlp.de%2Fmapbender%2Fphp%2Fmod_dataISOMetadata.php%3FoutputFormat%3Diso19139%26id%3D2b009ae4-aa3e-ff21-870b-49846d9561b2
 
