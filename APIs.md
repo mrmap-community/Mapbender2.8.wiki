@@ -26,6 +26,16 @@ https://documents.geoportal.rlp.de/mediawiki/index.php/Mobilemap2
 https://documents.geoportal.rlp.de//mediawiki/index.php/Mod_wmc2ol.php
 ## SearchInterface
 https://documents.geoportal.rlp.de//mediawiki/index.php/SearchInterface
+## Remote CSW Search (works like SeachInterface before)
+### Endpoint
+https://www.geoportal.rlp.de/mapbender/php/mod_callCswMetadata.php?catalogueId=6&searchResources=dataset
+### Catalogues
+https://www.geoportal.rlp.de/mapbender/php/mod_showCswList.php
+## Resolve data service coupling
+https://www.geoportal.rlp.de/mapbender/php/mod_getCoupledResourcesForDataset.php?getRecordByIdUrl=https%3A%2F%2Fvocabulary.geoportal.rlp.de%2Fgeonetwork%2Fsrv%2Feng%2Fcsw%3Frequest%3DGetRecordById%26service%3DCSW%26version%3D2.0.2%26Id%3D4ff6f9fc-d57a-6f6a-bcc2-c1cbaef4e414%26ElementSetName%3Dfull%26OUTPUTSCHEMA%3Dhttp%3A%2F%2Fwww.isotc211.org%2F2005%2Fgmd
+## Metadata resolver / transformator
+https://www.geoportal.rlp.de/mapbender/php/mod_exportIso19139.php?languageCode=en&url=https%3A%2F%2Fwww.geoportal.rlp.de%2Fmapbender%2Fphp%2Fmod_dataISOMetadata.php%3FoutputFormat%3Diso19139%26id%3D2b009ae4-aa3e-ff21-870b-49846d9561b2
+https://www.geoportal.rlp.de/mapbender/php/mod_exportIso19139.php?languageCode=en&url=https%3A%2F%2Fvocabulary.geoportal.rlp.de%2Fgeonetwork%2Fsrv%2Feng%2Fcsw%3Frequest%3DGetRecordById%26service%3DCSW%26version%3D2.0.2%26Id%3D4ff6f9fc-d57a-6f6a-bcc2-c1cbaef4e414%26ElementSetName%3Dfull%26OUTPUTSCHEMA%3Dhttp%3A%2F%2Fwww.isotc211.org%2F2005%2Fgmd&resolveCoupledResources=true
 ## Update WMS and WFS as root or from php-cli
 ### Path
 https://github.com/mrmap-community/Mapbender2.8/blob/master/http/php/mod_updateOwsRoot.php
