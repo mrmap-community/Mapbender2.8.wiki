@@ -16,3 +16,40 @@
 
   `Type: var (JavaScript Variable)`
 
+# Django Cache landing page view
+
+## define a cache directory and give it to www-data
+
+```shell
+mkdir /var/tmp/django_cache
+chown -R www-data /var/tmp/django_cache
+```
+## activate django filesystem cache
+https://github.com/mrmap-community/GeoPortal.rlp/blob/master/Geoportal/settings.py
+```python
+# ...
+CACHES = {
+    "default": {
+        "BACKEND": "django.core.cache.backends.filebased.FileBasedCache",
+        "LOCATION": "/var/tmp/django_cache",
+    }
+}
+# ...
+```
+
+## adopt the view for the landing page
+https://github.com/mrmap-community/GeoPortal.rlp/blob/master/useroperations/views.py
+```python
+# ...
+from django.views.decorators.cache import cache_page
+# ...
+@cache_page(60 * 15)
+@check_browser
+def index_view(request, wiki_keyword=""):
+# ...
+```
+## add low max_results for layer and dataset search
+https://github.com/mrmap-community/GeoPortal.rlp/blob/master/useroperations/utils/useroperations_helper.py#L132
+```python
+searcher = Searcher(keywords="", result_target="", resource_set=[key], host=HOSTNAME, max_results=1)
+```
